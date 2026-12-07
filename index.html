@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aero Agrícola Carajás | Aviação agrícola em Goiás: pulverização e semeadura aérea</title>
   <meta name="description" content="Aviação agrícola em Goiás com aviões Ipanema: pulverização aérea, adubação e semeadura para soja, milho, algodão, cana e pastagem. Peça seu orçamento.">
   <!-- PRÉVIA: remover o noindex quando o cliente aprovar e o site for para o domínio definitivo -->
@@ -12,27 +12,35 @@
   <meta property="og:description" content="Pulverização aérea, adubação e semeadura com aviões Ipanema. Atendemos Goiás e a safra do Nordeste.">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Design: skill UI UX Pro Max, ver docs/design-system.md -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            titulo: ['Lexend', 'system-ui', 'sans-serif'],
+            sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+          },
           colors: {
-            creme: '#F7F3EA',
-            palha: '#EDE5D3',
-            terra: '#8A6A44',
-            mata: '#2F3B24',
-            folha: '#4F6B2F',
-            broto: '#8DA64B',
-            ipanema: '#F2B705',
-            urucum: '#E11B22',
-            carvao: '#141414',
+            fundo: '#F0FDF4',      // background
+            texto: '#14532D',      // foreground
+            apagado: '#475569',    // muted foreground
+            borda: '#BBF7D0',      // border
+            verde: '#15803D',      // primary
+            'verde-escuro': '#14532D',
+            colheita: '#A16207',   // accent (ouro da colheita, texto)
+            ipanema: '#F2B705',    // amarelo dos aviões (decorativo)
+            logo: '#E11B22',       // vermelho do logo (detalhes)
+            cta: '#C8151C',        // vermelho dos botões (contraste 4.5:1 com branco)
+            'cta-hover': '#A51117',
+            carvao: '#0F1A12',
           },
         },
       },
@@ -52,324 +60,379 @@
   </script>
 
   <style>
-    .campo {
+    .linhas-lavoura {
       background:
-        repeating-linear-gradient(100deg, rgba(255,255,255,.07) 0 14px, transparent 14px 46px),
-        linear-gradient(180deg, #8DA64B 0%, #4F6B2F 100%);
+        repeating-linear-gradient(98deg, rgba(255,255,255,.08) 0 12px, transparent 12px 40px),
+        linear-gradient(180deg, #4D8A2E 0%, #15803D 55%, #14532D 100%);
     }
-    .nevoa { filter: blur(6px); }
-    @keyframes voo { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
-    .voando { animation: voo 5s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .voando { animation: none; } }
+    .js .revelar { opacity: 0; transform: translateY(12px); transition: opacity .35s ease-out, transform .35s ease-out; }
+    .js .revelar.visivel { opacity: 1; transform: none; }
+    @keyframes voo { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+    .voando { animation: voo 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .revelar { opacity: 1; transform: none; transition: none; }
+      .voando { animation: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
-<body class="bg-creme font-sans text-carvao antialiased">
+<body class="bg-fundo font-sans text-texto text-[17px] leading-relaxed antialiased">
 
-  <!-- Desenho do avião (ilustração provisória até chegarem as fotos dos Ipanemas) -->
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] bg-white text-texto font-semibold px-4 py-3 rounded-lg ring-2 ring-verde">Pular para o conteúdo</a>
+
+  <!-- Ilustração do avião (provisória até chegarem as fotos dos Ipanemas) -->
   <svg width="0" height="0" class="absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="spray" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <linearGradient id="spray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
         <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
       <symbol id="aviao" viewBox="0 0 400 150">
-        <rect x="18" y="34" width="6" height="84" rx="3" fill="#2a2a2a"/>
+        <rect x="18" y="34" width="6" height="84" rx="3" fill="#1f2937"/>
         <path d="M30 78C30 66 45 60 70 60L150 58C165 40 200 38 215 56L330 66 345 36H366L360 72 340 84 210 92 70 96C45 96 30 90 30 78Z" fill="#F2B705"/>
-        <path d="M24 70h10v16H24z" fill="#2a2a2a"/>
-        <path d="M158 58C170 45 198 44 210 57Z" fill="#cfe3ee" stroke="#2a2a2a" stroke-width="2"/>
+        <path d="M24 70h10v16H24z" fill="#1f2937"/>
+        <path d="M158 58C170 45 198 44 210 57Z" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
         <path d="M70 72H300" stroke="#E11B22" stroke-width="4"/>
         <path d="M92 90L238 88 242 99 92 102Z" fill="#d9a304"/>
         <path d="M306 72L374 70V76L308 80Z" fill="#d9a304"/>
-        <path d="M128 100L114 126M120 100L104 124" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="108" cy="130" r="9" fill="#2a2a2a"/>
-        <path d="M340 84L348 98" stroke="#2a2a2a" stroke-width="3"/>
-        <circle cx="349" cy="100" r="4" fill="#2a2a2a"/>
+        <path d="M128 100L114 126M120 100L104 124" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="108" cy="130" r="9" fill="#1f2937"/>
+        <path d="M340 84L348 98" stroke="#1f2937" stroke-width="3"/>
+        <circle cx="349" cy="100" r="4" fill="#1f2937"/>
       </symbol>
     </defs>
   </svg>
 
   <!-- Aviso de prévia -->
-  <div class="bg-ipanema text-carvao text-center text-sm font-semibold py-2 px-4">
+  <p class="bg-ipanema text-carvao text-center text-sm font-semibold py-2 px-4">
     Prévia para aprovação: fotos, contatos e alguns números ainda são provisórios.
-  </div>
+  </p>
 
   <!-- Cabeçalho -->
-  <header class="sticky top-0 z-40 bg-creme/95 backdrop-blur border-b border-palha">
-    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-6">
-      <a href="#inicio" class="shrink-0" aria-label="Aero Agrícola Carajás, voltar ao início">
-        <img src="imagens/logo/logo-carajas.svg" alt="Aero Agrícola Carajás" class="h-12 w-auto">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-borda">
+    <div class="max-w-6xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6">
+      <a href="#inicio" class="shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde focus-visible:ring-offset-4" aria-label="Aero Agrícola Carajás, voltar ao início">
+        <img src="imagens/logo/logo-carajas.svg" alt="Aero Agrícola Carajás" width="109" height="48" class="h-11 w-auto">
       </a>
-      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-7 text-[15px] font-semibold">
-        <a href="#servicos" class="hover:text-folha">Serviços</a>
-        <a href="#culturas" class="hover:text-folha">Culturas</a>
-        <a href="#frota" class="hover:text-folha">Frota</a>
-        <a href="#por-que" class="hover:text-folha">Por que a Carajás</a>
-        <a href="#onde-atuamos" class="hover:text-folha">Onde atuamos</a>
-        <a href="#orcamento" class="bg-urucum text-white px-5 py-3 rounded-full hover:bg-red-700">Pedir orçamento</a>
+      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-1 font-semibold text-[16px]">
+        <a href="#servicos" class="px-3 py-3 rounded-lg hover:text-verde hover:bg-fundo transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde">Serviços</a>
+        <a href="#culturas" class="px-3 py-3 rounded-lg hover:text-verde hover:bg-fundo transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde">Culturas</a>
+        <a href="#frota" class="px-3 py-3 rounded-lg hover:text-verde hover:bg-fundo transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde">Frota</a>
+        <a href="#por-que" class="px-3 py-3 rounded-lg hover:text-verde hover:bg-fundo transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde">Por que a Carajás</a>
+        <a href="#onde-atuamos" class="px-3 py-3 rounded-lg hover:text-verde hover:bg-fundo transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde">Onde atuamos</a>
+        <a href="#orcamento" class="ml-3 bg-cta hover:bg-cta-hover text-white px-5 py-3 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2">Pedir orçamento</a>
       </nav>
-      <button id="botao-menu" class="lg:hidden p-2 -mr-2" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button id="botao-menu" type="button" class="lg:hidden w-12 h-12 -mr-2 grid place-items-center rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
-    <nav id="menu-mobile" aria-label="Menu principal" class="hidden lg:hidden border-t border-palha bg-creme px-5 pb-5 pt-2 text-lg font-semibold">
-      <a href="#servicos" class="block py-3">Serviços</a>
-      <a href="#culturas" class="block py-3">Culturas</a>
-      <a href="#frota" class="block py-3">Frota</a>
-      <a href="#por-que" class="block py-3">Por que a Carajás</a>
-      <a href="#onde-atuamos" class="block py-3">Onde atuamos</a>
-      <a href="#orcamento" class="block mt-2 text-center bg-urucum text-white py-3 rounded-full">Pedir orçamento</a>
+    <nav id="menu-mobile" aria-label="Menu principal" class="hidden lg:hidden border-t border-borda bg-white px-5 pb-5 pt-1 text-lg font-semibold">
+      <a href="#servicos" class="flex items-center min-h-12 border-b border-borda/60">Serviços</a>
+      <a href="#culturas" class="flex items-center min-h-12 border-b border-borda/60">Culturas</a>
+      <a href="#frota" class="flex items-center min-h-12 border-b border-borda/60">Frota</a>
+      <a href="#por-que" class="flex items-center min-h-12 border-b border-borda/60">Por que a Carajás</a>
+      <a href="#onde-atuamos" class="flex items-center min-h-12">Onde atuamos</a>
+      <a href="#orcamento" class="mt-3 flex items-center justify-center min-h-12 bg-cta text-white rounded-lg">Pedir orçamento</a>
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
     <!-- Início -->
-    <section id="inicio" class="relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#dbe9f0] via-[#eef2e4] to-creme" aria-hidden="true"></div>
-      <div class="relative max-w-6xl mx-auto px-5 pt-14 pb-0 lg:pt-20 grid lg:grid-cols-2 gap-10 items-center">
-        <div class="pb-10 lg:pb-24">
-          <p class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-folha">
-            <span class="w-6 h-1 bg-urucum rounded-full"></span> Aviação agrícola em Goiás
+    <section id="inicio" class="bg-white">
+      <div class="max-w-6xl mx-auto px-5 pt-12 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
+        <div>
+          <p class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[.12em] text-verde">
+            <span class="w-6 h-1 bg-logo rounded-full" aria-hidden="true"></span> Aviação agrícola em Goiás
           </p>
-          <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] text-carvao">
-            Aplicação aérea no tempo certo da sua lavoura.
+          <h1 class="mt-4 font-titulo text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-carvao text-balance">
+            Aplicação aérea no tempo certo da sua lavoura
           </h1>
-          <p class="mt-5 text-lg text-carvao/75 max-w-xl">
+          <p class="mt-5 text-lg text-apagado max-w-xl">
             Pulverização, adubação e semeadura com aviões Ipanema. Cobertura rápida de grandes áreas, sem amassar a cultura, com GPS e relatório de cada aplicação.
           </p>
           <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="#orcamento" class="text-center bg-urucum text-white font-bold px-7 py-4 rounded-full hover:bg-red-700">Pedir orçamento</a>
-            <a href="#orcamento" data-whatsapp class="text-center inline-flex items-center justify-center gap-2 border-2 border-carvao font-bold px-7 py-4 rounded-full hover:bg-carvao hover:text-white">
+            <a href="#orcamento" class="inline-flex items-center justify-center gap-2 min-h-14 bg-cta hover:bg-cta-hover text-white font-semibold text-lg px-7 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2">
+              Pedir orçamento
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#orcamento" data-whatsapp class="inline-flex items-center justify-center gap-2 min-h-14 border-2 border-verde text-verde hover:bg-verde hover:text-white font-semibold text-lg px-7 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde focus-visible:ring-offset-2">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
               Falar no WhatsApp
             </a>
           </div>
         </div>
-        <div class="relative h-72 sm:h-96 lg:h-[460px]" aria-hidden="true">
-          <div class="absolute inset-x-[-20%] bottom-0 h-1/2 campo rounded-t-[50%]"></div>
-          <svg class="nevoa absolute left-[30%] top-[46%] w-[70%] h-[40%]" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 0H90L200 100H40Z" fill="url(#spray)"/></svg>
-          <svg class="voando absolute left-[2%] top-[18%] w-[92%] drop-shadow-xl"><use href="#aviao"/></svg>
-        </div>
+        <figure>
+          <div class="relative aspect-[5/4] rounded-2xl overflow-hidden bg-gradient-to-b from-[#dbeafe] via-[#ecfccb] to-[#d9f99d]">
+            <div class="absolute inset-x-0 bottom-0 h-[46%] linhas-lavoura" aria-hidden="true"></div>
+            <svg class="absolute left-[34%] top-[47%] w-[56%] h-[34%] blur-[5px]" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0H120L200 100H0Z" fill="url(#spray)"/></svg>
+            <svg class="voando absolute left-[6%] top-[24%] w-[88%] drop-shadow-xl" role="img" aria-label="Ilustração de um avião Ipanema amarelo aplicando sobre a lavoura"><use href="#aviao"/></svg>
+          </div>
+          <figcaption class="mt-3 text-sm text-apagado">Ilustração provisória: aqui entra o vídeo de drone ou a foto do Ipanema em operação.</figcaption>
+        </figure>
       </div>
-      <p class="relative max-w-6xl mx-auto px-5 pb-3 pr-24 lg:pr-5 text-xs text-carvao/50 text-right">Ilustração provisória: aqui entra o vídeo de drone ou a foto do Ipanema em operação.</p>
     </section>
 
-    <!-- Números -->
-    <section aria-label="Números da empresa" class="bg-mata text-creme">
-      <div class="max-w-6xl mx-auto px-5 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
-        <div><p class="text-2xl sm:text-3xl lg:text-4xl font-black text-ipanema whitespace-nowrap">+5 anos</p><p class="mt-1 text-creme/80">no campo goiano</p></div>
-        <div><p class="text-2xl sm:text-3xl lg:text-4xl font-black text-ipanema whitespace-nowrap">2 Ipanemas</p><p class="mt-1 text-creme/80">aviões agrícolas Embraer</p></div>
-        <div><p class="text-2xl sm:text-3xl lg:text-4xl font-black text-ipanema whitespace-nowrap">MAPA · ANAC</p><p class="mt-1 text-creme/80">empresa registrada e homologada</p></div>
-        <div><p class="text-2xl sm:text-3xl lg:text-4xl font-black text-ipanema whitespace-nowrap">GO + NE</p><p class="mt-1 text-creme/80">Goiás e safra do Nordeste</p></div>
-      </div>
+    <!-- Provas: números e registros -->
+    <section aria-label="Números da empresa" class="bg-verde-escuro text-white">
+      <ul class="max-w-6xl mx-auto px-5 py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
+        <li class="lg:border-l lg:border-white/15 lg:pl-6"><p class="font-titulo text-2xl sm:text-3xl lg:text-4xl font-bold text-ipanema">+5 anos</p><p class="text-white/80 leading-snug">no campo goiano</p></li>
+        <li class="lg:border-l lg:border-white/15 lg:pl-6"><p class="font-titulo text-2xl sm:text-3xl lg:text-4xl font-bold text-ipanema">2 Ipanemas</p><p class="text-white/80 leading-snug">aviões agrícolas Embraer</p></li>
+        <li class="lg:border-l lg:border-white/15 lg:pl-6"><p class="font-titulo text-2xl sm:text-3xl lg:text-4xl font-bold text-ipanema lg:whitespace-nowrap">MAPA e ANAC</p><p class="text-white/80 leading-snug">registro e homologação</p></li>
+        <li class="lg:border-l lg:border-white/15 lg:pl-6"><p class="font-titulo text-2xl sm:text-3xl lg:text-4xl font-bold text-ipanema">GO + NE</p><p class="text-white/80 leading-snug">Goiás e safra do Nordeste</p></li>
+      </ul>
     </section>
 
     <!-- Serviços -->
-    <section id="servicos" class="max-w-6xl mx-auto px-5 py-20 lg:py-28 scroll-mt-24">
-      <p class="text-sm font-bold uppercase tracking-wider text-folha">Serviços</p>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-black max-w-2xl">O que o avião faz pela sua lavoura</h2>
-      <div class="mt-12 grid md:grid-cols-2 gap-6">
-        <article class="bg-white rounded-3xl p-8 lg:p-10 shadow-sm border border-palha">
-          <div class="w-14 h-14 rounded-2xl bg-ipanema/20 grid place-items-center">
-            <svg class="w-8 h-8 text-folha" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>
-          </div>
-          <h3 class="mt-6 text-2xl font-extrabold">Pulverização aérea</h3>
-          <p class="mt-3 text-carvao/75">Aplicação de defensivos e foliares (fungicidas, inseticidas e herbicidas) com rapidez para não perder a janela de aplicação. O avião não passa por cima da cultura, então não há perda por amassamento.</p>
-          <ul class="mt-5 space-y-2 text-[15px] font-medium">
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Grandes áreas em pouco tempo</li>
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Faixas guiadas por GPS</li>
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Cuidado com a deriva e o vento</li>
-          </ul>
-        </article>
-        <article class="bg-white rounded-3xl p-8 lg:p-10 shadow-sm border border-palha">
-          <div class="w-14 h-14 rounded-2xl bg-ipanema/20 grid place-items-center">
-            <svg class="w-8 h-8 text-folha" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7ZM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5Z"/></svg>
-          </div>
-          <h3 class="mt-6 text-2xl font-extrabold">Adubação e semeadura aérea</h3>
-          <p class="mt-3 text-carvao/75">Aplicação de sólidos: adubo em cobertura e sementes, como capim e plantas de cobertura, inclusive na sobressemeadura antes da colheita da soja.</p>
-          <ul class="mt-5 space-y-2 text-[15px] font-medium">
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Distribuição uniforme</li>
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Funciona em solo úmido ou com a cultura em pé</li>
-            <li class="flex gap-2"><span class="text-urucum font-black">—</span> Ideal para formar e reformar pastagem</li>
-          </ul>
-        </article>
+    <section id="servicos" class="scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 py-20 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Serviços</p>
+          <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao text-balance">O que o avião faz pela sua lavoura</h2>
+        </div>
+        <div class="mt-12 grid md:grid-cols-2 gap-6">
+          <article class="revelar bg-white rounded-2xl p-8 lg:p-10 border border-borda">
+            <div class="w-12 h-12 rounded-xl bg-verde/10 text-verde grid place-items-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.840-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.050z"/><path d="M12.56 6.6A10.970 10.970 0 0 0 14 3.020c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.980 6.980 0 0 1-11.910 4.970"/></svg>
+            </div>
+            <h3 class="mt-6 font-titulo text-2xl font-semibold text-carvao">Pulverização aérea</h3>
+            <p class="mt-3 text-apagado">Aplicação de defensivos e foliares (fungicidas, inseticidas e herbicidas) com rapidez para não perder a janela de aplicação. O avião não passa por cima da cultura, então não há perda por amassamento.</p>
+            <ul class="mt-6 space-y-3 font-medium">
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Grandes áreas em pouco tempo</li>
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Faixas guiadas por GPS</li>
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cuidado com a deriva e o vento</li>
+            </ul>
+          </article>
+          <article class="revelar bg-white rounded-2xl p-8 lg:p-10 border border-borda">
+            <div class="w-12 h-12 rounded-xl bg-verde/10 text-verde grid place-items-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            </div>
+            <h3 class="mt-6 font-titulo text-2xl font-semibold text-carvao">Adubação e semeadura aérea</h3>
+            <p class="mt-3 text-apagado">Aplicação de sólidos: adubo em cobertura e sementes, como capim e plantas de cobertura, inclusive na sobressemeadura antes da colheita da soja.</p>
+            <ul class="mt-6 space-y-3 font-medium">
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Distribuição uniforme</li>
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Funciona em solo úmido ou com a cultura em pé</li>
+              <li class="flex gap-3"><svg class="w-5 h-5 mt-1 shrink-0 text-verde" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ideal para formar e reformar pastagem</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Culturas -->
-    <section id="culturas" class="bg-palha/60 scroll-mt-24">
+    <section id="culturas" class="bg-white scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 py-20 lg:py-24">
-        <p class="text-sm font-bold uppercase tracking-wider text-folha">Culturas</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-black">Experiência nas principais culturas de Goiás</h2>
+        <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Culturas</p>
+        <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao text-balance">Experiência nas principais culturas de Goiás</h2>
         <ul class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          <li class="bg-creme rounded-2xl p-6 text-center border border-palha"><span class="block text-4xl" aria-hidden="true">🌱</span><span class="mt-3 block text-lg font-extrabold">Soja</span></li>
-          <li class="bg-creme rounded-2xl p-6 text-center border border-palha"><span class="block text-4xl" aria-hidden="true">🌽</span><span class="mt-3 block text-lg font-extrabold">Milho</span></li>
-          <li class="bg-creme rounded-2xl p-6 text-center border border-palha"><span class="block text-4xl" aria-hidden="true">☁️</span><span class="mt-3 block text-lg font-extrabold">Algodão</span></li>
-          <li class="bg-creme rounded-2xl p-6 text-center border border-palha"><span class="block text-4xl" aria-hidden="true">🎋</span><span class="mt-3 block text-lg font-extrabold">Cana</span></li>
-          <li class="bg-creme rounded-2xl p-6 text-center border border-palha col-span-2 sm:col-span-1"><span class="block text-4xl" aria-hidden="true">🐄</span><span class="mt-3 block text-lg font-extrabold">Pastagem</span></li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-6 flex flex-col items-center gap-3 text-center">
+            <svg class="w-9 h-9 text-verde" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            <span class="font-titulo text-lg font-semibold text-carvao">Soja</span>
+          </li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-6 flex flex-col items-center gap-3 text-center">
+            <svg class="w-9 h-9 text-colheita" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/></svg>
+            <span class="font-titulo text-lg font-semibold text-carvao">Milho</span>
+          </li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-6 flex flex-col items-center gap-3 text-center">
+            <svg class="w-9 h-9 text-apagado" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span class="font-titulo text-lg font-semibold text-carvao">Algodão</span>
+          </li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-6 flex flex-col items-center gap-3 text-center">
+            <svg class="w-9 h-9 text-verde" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span class="font-titulo text-lg font-semibold text-carvao">Cana</span>
+          </li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-6 flex flex-col items-center gap-3 text-center col-span-2 sm:col-span-1">
+            <svg class="w-9 h-9 text-verde" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20c0-4-1-7-3-9"/><path d="M10 20c0-5 1-9 3-12"/><path d="M14 20c0-4 2-7 5-8"/><path d="M18 20c0-3 1-5 3-6"/></svg>
+            <span class="font-titulo text-lg font-semibold text-carvao">Pastagem</span>
+          </li>
         </ul>
       </div>
     </section>
 
     <!-- Frota -->
-    <section id="frota" class="max-w-6xl mx-auto px-5 py-20 lg:py-28 scroll-mt-24">
-      <div class="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-center">
+    <section id="frota" class="scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 py-20 lg:py-28 grid lg:grid-cols-[1fr_1.4fr] gap-12 items-center">
         <div>
-          <p class="text-sm font-bold uppercase tracking-wider text-folha">Frota</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-black">Dois Ipanemas prontos para a safra</h2>
-          <p class="mt-5 text-lg text-carvao/75">O Ipanema, da Embraer, é o avião agrícola mais usado no Brasil, feito para pistas de fazenda e para o calor do Cerrado. Nossos dois aviões passam por manutenção em dia para estarem no ar quando a lavoura precisa.</p>
+          <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Frota</p>
+          <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao text-balance">Dois Ipanemas prontos para a safra</h2>
+          <p class="mt-5 text-lg text-apagado">O Ipanema, da Embraer, é o avião agrícola mais usado no Brasil, feito para pistas de fazenda e para o calor do Cerrado. Nossos dois aviões passam por manutenção em dia para estarem no ar quando a lavoura precisa.</p>
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
-          <article class="rounded-3xl overflow-hidden bg-white border border-palha shadow-sm">
-            <div class="aspect-[4/3] bg-gradient-to-b from-[#dbe9f0] to-[#eef2e4] grid place-items-center p-6">
-              <svg class="w-full" aria-hidden="true"><use href="#aviao"/></svg>
+          <article class="revelar rounded-2xl overflow-hidden bg-white border border-borda">
+            <div class="aspect-[4/3] bg-gradient-to-b from-[#dbeafe] to-[#ecfccb] grid place-items-center p-6">
+              <svg class="w-full" role="img" aria-label="Ilustração provisória do Ipanema 01"><use href="#aviao"/></svg>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-extrabold">Ipanema 01</h3>
-              <p class="mt-1 text-carvao/70">Embraer · versão e capacidade a confirmar</p>
+              <h3 class="font-titulo text-xl font-semibold text-carvao">Ipanema 01</h3>
+              <p class="mt-1 text-apagado">Embraer · versão e capacidade a confirmar</p>
             </div>
           </article>
-          <article class="rounded-3xl overflow-hidden bg-white border border-palha shadow-sm">
-            <div class="aspect-[4/3] bg-gradient-to-b from-[#dbe9f0] to-[#eef2e4] grid place-items-center p-6">
-              <svg class="w-full -scale-x-100" aria-hidden="true"><use href="#aviao"/></svg>
+          <article class="revelar rounded-2xl overflow-hidden bg-white border border-borda">
+            <div class="aspect-[4/3] bg-gradient-to-b from-[#dbeafe] to-[#ecfccb] grid place-items-center p-6">
+              <svg class="w-full -scale-x-100" role="img" aria-label="Ilustração provisória do Ipanema 02"><use href="#aviao"/></svg>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-extrabold">Ipanema 02</h3>
-              <p class="mt-1 text-carvao/70">Embraer · versão e capacidade a confirmar</p>
+              <h3 class="font-titulo text-xl font-semibold text-carvao">Ipanema 02</h3>
+              <p class="mt-1 text-apagado">Embraer · versão e capacidade a confirmar</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Chamada intermediária -->
+    <section aria-label="Pedir orçamento" class="px-5">
+      <div class="max-w-6xl mx-auto rounded-2xl linhas-lavoura text-white px-8 py-10 lg:px-12 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <p class="font-titulo text-2xl sm:text-3xl font-bold text-balance">A janela de aplicação não espera.</p>
+          <p class="mt-2 text-white/90 text-lg">Reserve o avião para a sua área com antecedência.</p>
+        </div>
+        <a href="#orcamento" class="shrink-0 inline-flex items-center justify-center gap-2 min-h-14 bg-white text-verde-escuro hover:bg-fundo font-semibold text-lg px-7 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-verde">
+          Pedir orçamento
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
     <!-- Por que a Carajás -->
-    <section id="por-que" class="bg-mata text-creme scroll-mt-24">
+    <section id="por-que" class="scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 py-20 lg:py-28">
-        <p class="text-sm font-bold uppercase tracking-wider text-ipanema">Por que a Carajás</p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-black max-w-2xl">Aplicação séria, do planejamento ao relatório</h2>
-        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="rounded-3xl bg-white/5 border border-white/10 p-7">
-            <p class="text-3xl font-black text-ipanema">01</p>
-            <h3 class="mt-4 text-xl font-extrabold">Regularizada</h3>
-            <p class="mt-2 text-creme/75">Registro no MAPA e homologação na ANAC. Toda aplicação é informada ao Ministério da Agricultura.</p>
-          </div>
-          <div class="rounded-3xl bg-white/5 border border-white/10 p-7">
-            <p class="text-3xl font-black text-ipanema">02</p>
-            <h3 class="mt-4 text-xl font-extrabold">Pilotos experientes</h3>
-            <p class="mt-2 text-creme/75">Pilotos agrícolas com anos de voo baixo no Cerrado, que conhecem as pistas e o clima da região.</p>
-          </div>
-          <div class="rounded-3xl bg-white/5 border border-white/10 p-7">
-            <p class="text-3xl font-black text-ipanema">03</p>
-            <h3 class="mt-4 text-xl font-extrabold">GPS e relatório</h3>
-            <p class="mt-2 text-creme/75">Faixas de voo guiadas por GPS e relatório de cada aplicação: área, produto, horário e condições do tempo.</p>
-          </div>
-          <div class="rounded-3xl bg-white/5 border border-white/10 p-7">
-            <p class="text-3xl font-black text-ipanema">04</p>
-            <h3 class="mt-4 text-xl font-extrabold">Controle de deriva</h3>
-            <p class="mt-2 text-creme/75">Aplicação só com vento, temperatura e umidade adequados, para o produto cair onde deve.</p>
-          </div>
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Por que a Carajás</p>
+          <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao text-balance">Aplicação séria, do planejamento ao relatório</h2>
+        </div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="revelar rounded-2xl bg-white border border-borda p-7">
+            <svg class="w-8 h-8 text-verde" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3 class="mt-5 font-titulo text-xl font-semibold text-carvao">Regularizada</h3>
+            <p class="mt-2 text-apagado">Registro no MAPA e homologação na ANAC. Toda aplicação é informada ao Ministério da Agricultura.</p>
+          </article>
+          <article class="revelar rounded-2xl bg-white border border-borda p-7">
+            <svg class="w-8 h-8 text-verde" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <h3 class="mt-5 font-titulo text-xl font-semibold text-carvao">Pilotos experientes</h3>
+            <p class="mt-2 text-apagado">Pilotos agrícolas com anos de voo baixo no Cerrado, que conhecem as pistas e o clima da região.</p>
+          </article>
+          <article class="revelar rounded-2xl bg-white border border-borda p-7">
+            <svg class="w-8 h-8 text-verde" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2M8 17h2M14 13h2M14 17h2"/></svg>
+            <h3 class="mt-5 font-titulo text-xl font-semibold text-carvao">GPS e relatório</h3>
+            <p class="mt-2 text-apagado">Faixas de voo guiadas por GPS e relatório de cada aplicação: área, produto, horário e condições do tempo.</p>
+          </article>
+          <article class="revelar rounded-2xl bg-white border border-borda p-7">
+            <svg class="w-8 h-8 text-verde" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>
+            <h3 class="mt-5 font-titulo text-xl font-semibold text-carvao">Controle de deriva</h3>
+            <p class="mt-2 text-apagado">Aplicação só com vento, temperatura e umidade adequados, para o produto cair onde deve.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Onde atuamos -->
-    <section id="onde-atuamos" class="max-w-6xl mx-auto px-5 py-20 lg:py-28 scroll-mt-24">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <section id="onde-atuamos" class="bg-white scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p class="text-sm font-bold uppercase tracking-wider text-folha">Onde atuamos</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-black">Goiás o ano todo. Nordeste na entressafra.</h2>
-          <p class="mt-5 text-lg text-carvao/75">Atendemos propriedades em todo o estado de Goiás. Fora da safra do Centro-Oeste, levamos os aviões para atender a safra do Nordeste.</p>
-          <a href="#orcamento" class="mt-8 inline-block bg-urucum text-white font-bold px-7 py-4 rounded-full hover:bg-red-700">Consultar disponibilidade</a>
+          <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Onde atuamos</p>
+          <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao text-balance">Goiás o ano todo. Nordeste na entressafra.</h2>
+          <p class="mt-5 text-lg text-apagado">Atendemos propriedades em todo o estado de Goiás. Fora da safra do Centro-Oeste, levamos os aviões para atender a safra do Nordeste.</p>
+          <a href="#orcamento" class="mt-8 inline-flex items-center justify-center min-h-14 bg-cta hover:bg-cta-hover text-white font-semibold text-lg px-7 rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2">Consultar disponibilidade</a>
         </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="rounded-3xl campo text-white p-5 sm:p-8 min-h-48 flex flex-col justify-end">
-            <p class="text-sm font-bold uppercase tracking-wider text-white/80">Safra do Centro-Oeste</p>
-            <p class="mt-1 text-2xl sm:text-3xl font-black">Goiás</p>
-          </div>
-          <div class="rounded-3xl bg-terra text-white p-5 sm:p-8 min-h-48 flex flex-col justify-end">
-            <p class="text-sm font-bold uppercase tracking-wider text-white/80">Entressafra</p>
-            <p class="mt-1 text-2xl sm:text-3xl font-black">Nordeste</p>
-          </div>
-        </div>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-7">
+            <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Safra do Centro-Oeste</p>
+            <p class="mt-2 font-titulo text-3xl font-bold text-carvao">Goiás</p>
+            <p class="mt-2 text-apagado">Soja, milho, algodão, cana e pastagem em todo o estado.</p>
+          </li>
+          <li class="revelar rounded-2xl border border-borda bg-fundo p-7">
+            <p class="text-sm font-semibold uppercase tracking-[.12em] text-colheita">Entressafra</p>
+            <p class="mt-2 font-titulo text-3xl font-bold text-carvao">Nordeste</p>
+            <p class="mt-2 text-apagado">Disponibilidade para a safra nordestina, fora do calendário de Goiás.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- Pedir orçamento -->
-    <section id="orcamento" class="bg-palha/60 scroll-mt-24">
+    <section id="orcamento" class="scroll-mt-20">
       <div class="max-w-6xl mx-auto px-5 py-20 lg:py-28 grid lg:grid-cols-[1fr_1.2fr] gap-12">
         <div>
-          <p class="text-sm font-bold uppercase tracking-wider text-folha">Pedir orçamento</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-black">Conte sobre a sua área</h2>
-          <p class="mt-5 text-lg text-carvao/75">Preencha os dados e a mensagem vai pronta para o nosso WhatsApp. Respondemos com a disponibilidade e o valor.</p>
-          <dl class="mt-8 space-y-4 text-lg">
-            <div><dt class="text-sm font-bold uppercase tracking-wider text-carvao/60">WhatsApp</dt><dd class="font-bold">(62) 9 0000-0000 <span class="text-sm font-medium text-carvao/50">(provisório)</span></dd></div>
-            <div><dt class="text-sm font-bold uppercase tracking-wider text-carvao/60">Telefone</dt><dd class="font-bold">(62) 0000-0000 <span class="text-sm font-medium text-carvao/50">(provisório)</span></dd></div>
-            <div><dt class="text-sm font-bold uppercase tracking-wider text-carvao/60">E-mail</dt><dd class="font-bold">contato@seudominio.com.br <span class="text-sm font-medium text-carvao/50">(provisório)</span></dd></div>
+          <p class="text-sm font-semibold uppercase tracking-[.12em] text-verde">Pedir orçamento</p>
+          <h2 class="mt-3 font-titulo text-3xl sm:text-4xl font-bold tracking-tight text-carvao">Conte sobre a sua área</h2>
+          <p class="mt-5 text-lg text-apagado">Preencha os dados e a mensagem vai pronta para o nosso WhatsApp. Respondemos com a disponibilidade e o valor.</p>
+          <dl class="mt-8 space-y-5">
+            <div><dt class="text-sm font-semibold uppercase tracking-[.12em] text-apagado">WhatsApp</dt><dd class="text-lg font-semibold text-carvao">(62) 9 0000-0000 <span class="text-sm font-normal text-apagado">(provisório)</span></dd></div>
+            <div><dt class="text-sm font-semibold uppercase tracking-[.12em] text-apagado">Telefone</dt><dd class="text-lg font-semibold text-carvao">(62) 0000-0000 <span class="text-sm font-normal text-apagado">(provisório)</span></dd></div>
+            <div><dt class="text-sm font-semibold uppercase tracking-[.12em] text-apagado">E-mail</dt><dd class="text-lg font-semibold text-carvao break-all">contato@seudominio.com.br <span class="text-sm font-normal text-apagado">(provisório)</span></dd></div>
           </dl>
         </div>
-        <form id="form-orcamento" class="bg-white rounded-3xl p-7 lg:p-10 shadow-sm border border-palha grid sm:grid-cols-2 gap-5" novalidate>
-          <label class="sm:col-span-2 block">
-            <span class="font-semibold">Seu nome</span>
-            <input name="nome" required maxlength="80" autocomplete="name" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
-          </label>
-          <label class="block">
-            <span class="font-semibold">Serviço</span>
-            <select name="servico" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
+        <form id="form-orcamento" class="bg-white rounded-2xl p-7 lg:p-10 border border-borda grid sm:grid-cols-2 gap-x-5 gap-y-6" novalidate>
+          <div class="sm:col-span-2">
+            <label for="nome" class="font-semibold text-carvao">Seu nome <span class="text-cta" aria-hidden="true">*</span></label>
+            <input id="nome" name="nome" required maxlength="80" autocomplete="name" aria-describedby="erro-nome" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao focus:outline-none focus-visible:ring-2 focus-visible:ring-verde focus-visible:border-verde aria-[invalid=true]:border-cta">
+            <p id="erro-nome" class="mt-2 text-sm font-semibold text-cta hidden">Informe o seu nome.</p>
+          </div>
+          <div>
+            <label for="servico" class="font-semibold text-carvao">Serviço</label>
+            <select id="servico" name="servico" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-verde">
               <option>Pulverização aérea</option>
               <option>Adubação aérea</option>
               <option>Semeadura aérea</option>
             </select>
-          </label>
-          <label class="block">
-            <span class="font-semibold">Cultura</span>
-            <select name="cultura" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
+          </div>
+          <div>
+            <label for="cultura" class="font-semibold text-carvao">Cultura</label>
+            <select id="cultura" name="cultura" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-verde">
               <option>Soja</option><option>Milho</option><option>Algodão</option><option>Cana</option><option>Pastagem</option><option>Outra</option>
             </select>
-          </label>
-          <label class="block">
-            <span class="font-semibold">Área (hectares)</span>
-            <input name="area" inputmode="numeric" maxlength="10" placeholder="ex.: 500" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
-          </label>
-          <label class="block">
-            <span class="font-semibold">Cidade / UF</span>
-            <input name="cidade" maxlength="60" placeholder="ex.: Nova Crixás - GO" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
-          </label>
-          <label class="sm:col-span-2 block">
-            <span class="font-semibold">Quando precisa da aplicação?</span>
-            <input name="periodo" maxlength="60" placeholder="ex.: segunda quinzena de janeiro" class="mt-2 w-full rounded-xl border border-palha bg-creme px-4 py-3 focus:outline-none focus:ring-2 focus:ring-folha">
-          </label>
-          <button type="submit" class="sm:col-span-2 bg-urucum text-white font-bold text-lg px-7 py-4 rounded-full hover:bg-red-700">Enviar pelo WhatsApp</button>
-          <p id="aviso-form" class="sm:col-span-2 text-sm font-semibold text-terra hidden" role="status"></p>
+          </div>
+          <div>
+            <label for="area" class="font-semibold text-carvao">Área (hectares)</label>
+            <input id="area" name="area" inputmode="numeric" maxlength="10" aria-describedby="ajuda-area erro-area" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao focus:outline-none focus-visible:ring-2 focus-visible:ring-verde aria-[invalid=true]:border-cta">
+            <p id="ajuda-area" class="mt-2 text-sm text-apagado">Aproximada, só números. Ex.: 500</p>
+            <p id="erro-area" class="mt-1 text-sm font-semibold text-cta hidden">Use só números.</p>
+          </div>
+          <div>
+            <label for="cidade" class="font-semibold text-carvao">Cidade / UF</label>
+            <input id="cidade" name="cidade" maxlength="60" autocomplete="address-level2" aria-describedby="ajuda-cidade" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao focus:outline-none focus-visible:ring-2 focus-visible:ring-verde">
+            <p id="ajuda-cidade" class="mt-2 text-sm text-apagado">Ex.: Nova Crixás - GO</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="periodo" class="font-semibold text-carvao">Quando precisa da aplicação?</label>
+            <input id="periodo" name="periodo" maxlength="60" aria-describedby="ajuda-periodo" class="mt-2 w-full h-12 rounded-lg border border-slate-300 bg-white px-4 text-carvao focus:outline-none focus-visible:ring-2 focus-visible:ring-verde">
+            <p id="ajuda-periodo" class="mt-2 text-sm text-apagado">Ex.: segunda quinzena de janeiro</p>
+          </div>
+          <button type="submit" class="sm:col-span-2 inline-flex items-center justify-center gap-2 min-h-14 bg-cta hover:bg-cta-hover text-white font-semibold text-lg px-7 rounded-lg cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2">
+            Enviar pelo WhatsApp
+          </button>
+          <p id="aviso-form" class="sm:col-span-2 text-sm font-semibold text-colheita hidden" role="status"></p>
         </form>
       </div>
     </section>
   </main>
 
   <!-- Rodapé -->
-  <footer class="bg-carvao text-creme/80">
+  <footer class="bg-carvao text-white/80">
     <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10">
       <div>
-        <img src="imagens/logo/logo-carajas-branco.svg" alt="Aero Agrícola Carajás" class="h-14 w-auto">
-        <p class="mt-4 text-sm">Pulverização, adubação e semeadura aérea em Goiás e na safra do Nordeste.</p>
+        <img src="imagens/logo/logo-carajas-branco.svg" alt="Aero Agrícola Carajás" width="127" height="56" class="h-14 w-auto">
+        <p class="mt-4">Pulverização, adubação e semeadura aérea em Goiás e na safra do Nordeste.</p>
       </div>
-      <div class="text-sm space-y-1">
-        <p class="font-bold text-creme">Contato</p>
+      <div class="space-y-1">
+        <p class="font-titulo font-semibold text-white">Contato</p>
         <p>WhatsApp: (62) 9 0000-0000</p>
         <p>Telefone: (62) 0000-0000</p>
         <p>E-mail: contato@seudominio.com.br</p>
       </div>
-      <div class="text-sm space-y-1">
-        <p class="font-bold text-creme">Empresa</p>
+      <div class="space-y-1">
+        <p class="font-titulo font-semibold text-white">Empresa</p>
         <p>Carajas Aero Agrícola Ltda</p>
         <p>CNPJ: 00.000.000/0000-00</p>
         <p>Registro MAPA: a informar · ANAC: a informar</p>
       </div>
     </div>
-    <p class="border-t border-white/10 py-5 text-center text-xs text-creme/50">© <span id="ano">2026</span> Aero Agrícola Carajás</p>
+    <p class="border-t border-white/10 py-5 text-center text-sm text-white/60">© <span id="ano">2026</span> Aero Agrícola Carajás</p>
   </footer>
 
   <!-- WhatsApp fixo -->
-  <a href="#orcamento" data-whatsapp aria-label="Falar no WhatsApp" class="fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg hover:scale-105 transition">
-    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+  <a href="#orcamento" data-whatsapp aria-label="Falar no WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde focus-visible:ring-offset-2">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
   </a>
 
   <script>
@@ -388,34 +451,54 @@
     // Menu mobile
     const botao = document.getElementById('botao-menu');
     const menu = document.getElementById('menu-mobile');
+    const fecharMenu = () => { menu.classList.add('hidden'); botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir menu'); };
     botao.addEventListener('click', () => {
-      const aberto = menu.classList.toggle('hidden') === false;
+      const aberto = !menu.classList.toggle('hidden');
       botao.setAttribute('aria-expanded', aberto);
+      botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
     });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      botao.setAttribute('aria-expanded', 'false');
-    }));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
 
-    // Formulário: monta a mensagem e abre o WhatsApp (nenhum dado é guardado no site)
-    document.getElementById('form-orcamento').addEventListener('submit', e => {
+    // Revelar ao rolar (sutil; desligado para quem prefere menos movimento)
+    const revelar = document.querySelectorAll('.revelar');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const obs = new IntersectionObserver(itens => itens.forEach(i => {
+        if (i.isIntersecting) { i.target.classList.add('visivel'); obs.unobserve(i.target); }
+      }), { rootMargin: '0px 0px -10% 0px' });
+      revelar.forEach(el => obs.observe(el));
+    } else {
+      revelar.forEach(el => el.classList.add('visivel'));
+    }
+
+    // Formulário: valida ao sair do campo, monta a mensagem e abre o WhatsApp (nenhum dado é guardado no site)
+    const form = document.getElementById('form-orcamento');
+    const regras = {
+      nome: v => v.trim().length > 0,
+      area: v => v.trim() === '' || /^[0-9.,\s]+$/.test(v.trim()),
+    };
+    const validar = campo => {
+      const ok = regras[campo.name](campo.value);
+      campo.setAttribute('aria-invalid', !ok);
+      document.getElementById('erro-' + campo.name).classList.toggle('hidden', ok);
+      return ok;
+    };
+    Object.keys(regras).forEach(nome => form[nome].addEventListener('blur', () => validar(form[nome])));
+
+    form.addEventListener('submit', e => {
       e.preventDefault();
-      const f = new FormData(e.target);
       const aviso = document.getElementById('aviso-form');
-      const nome = (f.get('nome') || '').trim();
-      if (!nome) {
-        aviso.textContent = 'Preencha o seu nome para continuar.';
-        aviso.classList.remove('hidden');
-        return;
-      }
+      const invalidos = Object.keys(regras).map(n => form[n]).filter(c => !validar(c));
+      if (invalidos.length) { invalidos[0].focus(); return; }
+      const f = new FormData(form);
       const texto = [
         'Olá! Quero um orçamento de aplicação aérea.',
-        'Nome: ' + nome,
+        'Nome: ' + f.get('nome').trim(),
         'Serviço: ' + f.get('servico'),
         'Cultura: ' + f.get('cultura'),
-        'Área: ' + ((f.get('area') || '').trim() || 'não informada') + ' ha',
-        'Cidade/UF: ' + ((f.get('cidade') || '').trim() || 'não informada'),
-        'Quando: ' + ((f.get('periodo') || '').trim() || 'não informado'),
+        'Área: ' + (f.get('area').trim() || 'não informada') + ' ha',
+        'Cidade/UF: ' + (f.get('cidade').trim() || 'não informada'),
+        'Quando: ' + (f.get('periodo').trim() || 'não informado'),
       ].join('\n');
       if (!WHATSAPP) {
         aviso.textContent = 'Prévia: o número do WhatsApp ainda não foi configurado. No site final, este botão abre a conversa com a mensagem pronta.';
