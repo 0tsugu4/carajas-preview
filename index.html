@@ -43,6 +43,13 @@
 
     /* Foto do topo: mantém a proporção, para a névoa ficar presa ao avião */
     .hero-foto { aspect-ratio: 1600 / 1039; }
+    @media (min-width: 768px) {
+      .hero-foto {
+        min-width: 62vw;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+                mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+      }
+    }
 
     /* Tom de pôr do sol sobre as fotos diurnas */
     .por-do-sol::after {
