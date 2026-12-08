@@ -129,6 +129,7 @@ em { font-style: normal; }
 .hero h1 em { color: var(--marca-clara); }
 .hero-apoio { margin-top: 16px; font-size: clamp(0.9375rem, 1.42vw, 1.25rem); line-height: 1.38; font-weight: 500; max-width: 22em; }
 .hero-acoes { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 16px; }
+@media (max-width: 559px) { .hero-acoes { flex-direction: column; align-items: flex-start; gap: 12px; } }
 .hero-acoes .botao { min-height: 44px; padding: 8px 24px; font-size: clamp(0.875rem, 1.37vw, 1.125rem); }
 
 .cena { position: relative; z-index: 3; width: min(84%, 460px); margin: 28px 0 0 auto; aspect-ratio: 800 / 260; }
