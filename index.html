@@ -73,7 +73,7 @@ a { color: inherit; }
 .secao-alt { background: var(--fundo-2); }
 @media (min-width: 768px) { .secao { padding: 80px 0; } }
 
-.rotulo { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--marca); margin-bottom: 12px; }
+.rotulo { font-size: 0.9375rem; font-weight: 500; color: var(--marca); margin-bottom: 12px; }
 .intro { max-width: 640px; margin-bottom: 40px; }
 
 /* Botões */
@@ -195,6 +195,92 @@ a { color: inherit; }
   .botao, .card, .whats-flutuante { transition: none; }
   .botao:hover, .card:hover, .whats-flutuante:hover { transform: none; }
 }
+
+/* Sobrevoo */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sobrevoo { padding: 48px 0; background: #10170F; color: #fff; }
+@media (min-width: 768px) { .sobrevoo { padding: 80px 0; } }
+.sobrevoo-topo { margin-bottom: 28px; }
+.sobrevoo-topo p { margin-top: 12px; color: #C9D1C6; max-width: 36em; }
+.palco {
+  position: relative; overflow: hidden; height: clamp(320px, 52vw, 600px);
+  touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none;
+  background: #6b7a4a;
+}
+.camada { position: absolute; inset: 0; }
+.camada img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.camada-seca img { filter: saturate(0.3) sepia(0.6) hue-rotate(-18deg) brightness(0.82) contrast(0.95); }
+.camada-seca::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(150,120,70,0.10), rgba(110,80,40,0.35)); }
+.camada-viva { clip-path: inset(0 100% 0 0); }
+.no-js-palco .camada-viva, html:not(.js) .camada-viva { clip-path: inset(0 50% 0 0); }
+.camada-viva img { filter: saturate(1.3) brightness(1.04) contrast(1.04); }
+.etiqueta {
+  position: absolute; bottom: 16px; padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; font-weight: 500;
+}
+.etiqueta-viva { left: 16px; background: #146C3A; color: #fff; }
+.etiqueta-seca { right: 16px; background: rgba(30,22,10,0.78); color: #F3E6CF; }
+
+.marcos { position: absolute; inset: auto 0 22% 0; height: 0; }
+.marco {
+  position: absolute; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: #C8151C; box-shadow: 0 0 0 4px rgba(200,21,28,0.3);
+  transition: transform 0.4s var(--curva);
+}
+.marco::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1FA45A; box-shadow: 0 0 0 4px rgba(31,164,90,0.35);
+  opacity: 0; transition: opacity 0.4s var(--curva);
+}
+.marco.passou { transform: scale(1.15); }
+.marco.passou::after { opacity: 1; }
+
+.aviao {
+  position: absolute; left: 0; top: 12%; width: clamp(170px, 28vw, 360px);
+  will-change: transform; cursor: grab; touch-action: none; z-index: 3;
+  transform: translate3d(-40%, 0, 0);
+}
+.aviao:active { cursor: grabbing; }
+.aviao:focus-visible { outline: 3px solid #FFD84A; outline-offset: 6px; border-radius: 12px; }
+.aviao-desenho { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,0.35)); overflow: visible; }
+.helice { transform-box: fill-box; transform-origin: center; animation: helice 0.09s linear infinite; }
+@keyframes helice { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.15); } }
+.nevoa {
+  position: absolute; left: -42%; top: 52%; width: 92%; height: 190%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0));
+  clip-path: polygon(52% 0, 100% 0, 92% 100%, 0 100%);
+  filter: blur(7px); opacity: 0.85;
+}
+.dica {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  margin: 0; padding: 10px 18px; border-radius: 999px; background: rgba(16,23,15,0.82); color: #fff; font-weight: 500;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s var(--curva); z-index: 4;
+}
+.dica.ativa { opacity: 1; animation: pulso 1.6s ease-in-out infinite; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.trocas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 1024px) { .trocas { grid-template-columns: repeat(4, 1fr); } }
+.troca > p { margin: 0; padding: 12px 12px; border-radius: 8px; border-left: 4px solid; font-size: 0.875rem; line-height: 1.45; }
+.troca strong { display: block; font-size: 0.9375rem; font-weight: 500; margin-bottom: 4px; }
+@media (min-width: 640px) { .troca > p { padding: 16px 18px; font-size: 0.9375rem; } .troca strong { font-size: 1.0625rem; } }
+.risco { background: #2A1414; border-color: #E5484D; color: #F2D4D4; }
+.risco strong { color: #fff; }
+.vantagem { background: #12301E; border-color: #34C26F; color: #CFEBD9; }
+.vantagem strong { color: #fff; }
+html:not(.js) .troca > p + p { margin-top: 8px; }
+.js .troca { display: grid; }
+.js .troca > p { grid-area: 1 / 1; transition: opacity 0.5s var(--curva), transform 0.5s var(--curva); }
+.js .troca .vantagem { opacity: 0; transform: translateY(10px); }
+.js .troca.passou .risco { opacity: 0; transform: translateY(-10px); }
+.js .troca.passou .vantagem { opacity: 1; transform: none; }
+
+.fim-voo { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.fim-voo p { font-size: 1.25rem; font-weight: 500; }
+.js .fim-voo.visivel .botao { animation: chamar 0.7s var(--curva); }
+@keyframes chamar { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .helice, .dica.ativa, .js .fim-voo.visivel .botao { animation: none; }
+  .js .troca > p, .marco, .marco::after { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -241,11 +327,100 @@ a { color: inherit; }
     </div>
   </section>
 
+  <!-- Sobrevoo: o elemento memorável do site. Arrastar o avião transforma a lavoura. -->
+  <section id="sobrevoo" class="sobrevoo" aria-labelledby="titulo-sobrevoo">
+    <div class="conteudo sobrevoo-topo">
+      <h2 id="titulo-sobrevoo">Arraste o avião e veja a lavoura mudar</h2>
+      <p>Onde o avião ainda não passou, a soja fica exposta a praga, chuva e máquina. Onde ele passa, ela responde.</p>
+    </div>
+
+    <div class="palco" id="palco">
+      <div class="camada camada-seca" aria-hidden="true">
+        <img src="imagens/operacoes/lavoura-soja-goias-1200.webp"
+             srcset="imagens/operacoes/lavoura-soja-goias-640.webp 640w, imagens/operacoes/lavoura-soja-goias-800.webp 800w, imagens/operacoes/lavoura-soja-goias-1200.webp 1200w"
+             sizes="100vw" width="1200" height="900" loading="lazy" decoding="async" alt="">
+        <span class="etiqueta etiqueta-seca">Sem aplicação</span>
+      </div>
+      <div class="camada camada-viva" id="camada-viva">
+        <img src="imagens/operacoes/lavoura-soja-goias-1200.webp"
+             srcset="imagens/operacoes/lavoura-soja-goias-640.webp 640w, imagens/operacoes/lavoura-soja-goias-800.webp 800w, imagens/operacoes/lavoura-soja-goias-1200.webp 1200w"
+             sizes="100vw" width="1200" height="900" loading="lazy" decoding="async"
+             alt="Lavoura de soja: à esquerda, onde o avião passou, verde e viva; à direita, amarelada e sem vida">
+        <span class="etiqueta etiqueta-viva">Com aplicação aérea</span>
+      </div>
+
+      <div class="marcos" aria-hidden="true">
+        <span class="marco" style="left:20%"></span>
+        <span class="marco" style="left:42%"></span>
+        <span class="marco" style="left:64%"></span>
+        <span class="marco" style="left:86%"></span>
+      </div>
+
+      <div class="aviao" id="aviao" role="slider" tabindex="0"
+           aria-label="Avião agrícola: arraste para a direita para aplicar na lavoura"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Nenhuma parte da lavoura aplicada">
+        <span class="nevoa" aria-hidden="true"></span>
+        <svg class="aviao-desenho" viewBox="0 0 400 160" aria-hidden="true">
+          <defs>
+            <linearGradient id="corpo-aviao" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFD84A"/>
+              <stop offset="1" stop-color="#E0A400"/>
+            </linearGradient>
+          </defs>
+          <g transform="matrix(-1 0 0 1 400 0)">
+            <path d="M30 78C30 66 45 60 70 60L150 58C165 40 200 38 215 56L330 66 345 36H366L360 72 340 84 210 92 70 96C45 96 30 90 30 78Z" fill="url(#corpo-aviao)"/>
+            <path d="M24 70h10v16H24z" fill="#2b2b2b"/>
+            <path d="M158 58C170 45 198 44 210 57Z" fill="#cfe6f5" stroke="#2b2b2b" stroke-width="2"/>
+            <path d="M70 73H300" stroke="#C8151C" stroke-width="4"/>
+            <path d="M92 90L238 88 242 99 92 102Z" fill="#C99300"/>
+            <path d="M306 72L374 70V76L308 80Z" fill="#C99300"/>
+            <path d="M110 104H230" stroke="#555" stroke-width="2" stroke-dasharray="3 7"/>
+            <path d="M128 100L114 126M120 100L104 124" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="108" cy="130" r="9" fill="#2b2b2b"/>
+            <path d="M340 84L348 98" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="349" cy="100" r="4" fill="#2b2b2b"/>
+            <rect class="helice" x="18" y="30" width="6" height="92" rx="3" fill="#2b2b2b"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="dica" id="dica" aria-hidden="true">Arraste o avião</p>
+    </div>
+
+    <div class="conteudo">
+      <ul class="trocas" id="trocas">
+        <li class="troca">
+          <p class="risco"><strong>Ferrugem e lagarta avançando</strong>Cada dia sem controle é perda na colheita.</p>
+          <p class="vantagem"><strong>Grandes áreas no mesmo dia</strong>O avião cobre a lavoura antes da praga se espalhar.</p>
+        </li>
+        <li class="troca">
+          <p class="risco"><strong>Trator amassando a soja</strong>A máquina passa por cima e deixa rastro na cultura.</p>
+          <p class="vantagem"><strong>Sem amassamento</strong>O avião não toca a lavoura. Nada fica pelo caminho.</p>
+        </li>
+        <li class="troca">
+          <p class="risco"><strong>Chuva e solo encharcado</strong>Com a terra mole, a máquina atola e a aplicação para.</p>
+          <p class="vantagem"><strong>Aplica com solo úmido</strong>Quem voa não depende do chão estar seco.</p>
+        </li>
+        <li class="troca">
+          <p class="risco"><strong>Janela de aplicação perdida</strong>O produto certo na hora errada não resolve.</p>
+          <p class="vantagem"><strong>No tempo certo, com GPS</strong>Faixas guiadas e relatório de cada voo.</p>
+        </li>
+      </ul>
+      <div class="fim-voo" id="fim-voo">
+        <p>Sua lavoura assim, no tempo certo.</p>
+        <a class="botao botao-principal" href="https://wa.me/?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento%20de%20aplica%C3%A7%C3%A3o%20a%C3%A9rea." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+          Reservar o avião no WhatsApp
+        </a>
+      </div>
+      <p class="visually-hidden" id="anuncio" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section id="servicos" class="secao secao-alt" aria-labelledby="titulo-servicos">
     <div class="conteudo">
       <div class="intro revelar">
-        <p class="rotulo">Serviços</p>
-        <h2 id="titulo-servicos">O que o avião resolve na sua lavoura</h2>
+                <h2 id="titulo-servicos">O que o avião resolve na sua lavoura</h2>
       </div>
       <ul class="grade grade-3">
         <li class="card revelar" style="--i:0">
@@ -297,8 +472,7 @@ a { color: inherit; }
   <section class="secao" aria-labelledby="titulo-depoimentos">
     <div class="conteudo">
       <div class="intro revelar">
-        <p class="rotulo">Quem já contratou</p>
-        <h2 id="titulo-depoimentos">O que dizem os produtores</h2>
+                <h2 id="titulo-depoimentos">O que dizem os produtores</h2>
       </div>
       <ul class="grade grade-3">
         <li class="card revelar" style="--i:0">
@@ -329,8 +503,7 @@ a { color: inherit; }
   <section class="secao secao-alt" aria-labelledby="titulo-sobre">
     <div class="conteudo sobre">
       <div class="sobre-texto revelar">
-        <p class="rotulo">Sobre a Carajás</p>
-        <h2 id="titulo-sobre">Dois Ipanemas e uma equipe que conhece o Cerrado</h2>
+                <h2 id="titulo-sobre">Dois Ipanemas e uma equipe que conhece o Cerrado</h2>
         <p>Há mais de 5 anos a Carajás faz aplicação aérea em lavouras de Goiás. São dois aviões Ipanema, da Embraer, com pilotos que conhecem as pistas de fazenda e o clima da região. A empresa é registrada no MAPA e homologada na ANAC, e cada aplicação é informada ao Ministério da Agricultura.</p>
         <ul class="numeros">
           <li class="revelar" style="--i:1"><strong>+5 anos</strong><span>no campo</span></li>
@@ -347,8 +520,7 @@ a { color: inherit; }
   <section class="secao" aria-labelledby="titulo-local">
     <div class="conteudo local">
       <div class="revelar">
-        <p class="rotulo">Onde atendemos</p>
-        <h2 id="titulo-local">Goiás na safra. Nordeste na entressafra.</h2>
+                <h2 id="titulo-local">Goiás na safra. Nordeste na entressafra.</h2>
         <ul class="lista-info">
           <li class="revelar" style="--i:1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -421,6 +593,115 @@ a { color: inherit; }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   itens.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+<script>
+// Sobrevoo: arrastar o avião revela a lavoura viva e troca riscos por vantagens.
+(function () {
+  var palco = document.getElementById('palco');
+  if (!palco) return;
+  var aviao = document.getElementById('aviao');
+  var viva = document.getElementById('camada-viva');
+  var dica = document.getElementById('dica');
+  var trocas = document.querySelectorAll('#trocas .troca');
+  var marcos = palco.querySelectorAll('.marco');
+  var fim = document.getElementById('fim-voo');
+  var anuncio = document.getElementById('anuncio');
+  var pontos = [0.2, 0.42, 0.64, 0.86];
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p = 0, alvo = null, largura = palco.clientWidth, larguraAviao = aviao.offsetWidth;
+  var inclinacao = 0, ultimoX = null, arrastando = false, mexeu = false, animacao = null;
+
+  function desenhar() {
+    var x = p * largura - larguraAviao * 0.4;
+    aviao.style.transform = 'translate3d(' + x + 'px,0,0) rotate(' + inclinacao.toFixed(2) + 'deg)';
+    viva.style.clipPath = 'inset(0 ' + ((1 - p) * 100).toFixed(2) + '% 0 0)';
+    var pct = Math.round(p * 100);
+    aviao.setAttribute('aria-valuenow', pct);
+    aviao.setAttribute('aria-valuetext', pct + '% da lavoura aplicada');
+    for (var i = 0; i < pontos.length; i++) {
+      var passou = p >= pontos[i];
+      if (trocas[i].classList.contains('passou') !== passou) {
+        trocas[i].classList.toggle('passou', passou);
+        marcos[i].classList.toggle('passou', passou);
+        if (passou) anuncio.textContent = 'Vantagem: ' + trocas[i].querySelector('.vantagem strong').textContent;
+      }
+    }
+    fim.classList.toggle('visivel', p >= 0.95);
+  }
+
+  function definir(valor) { p = Math.max(0, Math.min(1, valor)); desenhar(); }
+
+  function voarAte(destino, duracao) {
+    cancelAnimationFrame(animacao);
+    if (calmo) { definir(destino); return; }
+    var inicio = p, t0 = null;
+    function passo(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / duracao);
+      var e = 1 - Math.pow(1 - k, 3);
+      definir(inicio + (destino - inicio) * e);
+      if (k < 1) animacao = requestAnimationFrame(passo);
+    }
+    animacao = requestAnimationFrame(passo);
+  }
+
+  function posicao(ev) {
+    var r = palco.getBoundingClientRect();
+    return (ev.clientX - r.left) / r.width;
+  }
+
+  function soltarInclinacao() {
+    if (Math.abs(inclinacao) < 0.05) { inclinacao = 0; desenhar(); return; }
+    inclinacao *= 0.85; desenhar();
+    requestAnimationFrame(soltarInclinacao);
+  }
+
+  function esconderDica() { if (!mexeu) { mexeu = true; dica.classList.remove('ativa'); } }
+
+  aviao.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    arrastando = true; ultimoX = ev.clientX; esconderDica();
+    cancelAnimationFrame(animacao);
+    aviao.setPointerCapture(ev.pointerId);
+  });
+  aviao.addEventListener('pointermove', function (ev) {
+    if (!arrastando) return;
+    if (!calmo) inclinacao = Math.max(-6, Math.min(6, (ev.clientX - ultimoX) * 0.4));
+    ultimoX = ev.clientX;
+    definir(posicao(ev));
+  });
+  function fimArraste() { if (!arrastando) return; arrastando = false; if (!calmo) soltarInclinacao(); }
+  aviao.addEventListener('pointerup', fimArraste);
+  aviao.addEventListener('pointercancel', fimArraste);
+
+  palco.addEventListener('click', function (ev) {
+    if (aviao.contains(ev.target)) return;
+    esconderDica();
+    voarAte(posicao(ev), 900);
+  });
+
+  aviao.addEventListener('keydown', function (ev) {
+    var passos = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05, PageUp: 0.2, PageDown: -0.2 };
+    if (ev.key in passos) { ev.preventDefault(); esconderDica(); definir(p + passos[ev.key]); }
+    else if (ev.key === 'Home') { ev.preventDefault(); definir(0); }
+    else if (ev.key === 'End') { ev.preventDefault(); definir(1); }
+  });
+
+  new ResizeObserver(function () {
+    largura = palco.clientWidth; larguraAviao = aviao.offsetWidth; desenhar();
+  }).observe(palco);
+
+  // Primeira passada curta quando o palco aparece, para mostrar que dá para mexer.
+  var visto = false;
+  new IntersectionObserver(function (itens, obs) {
+    if (!itens[0].isIntersecting || visto) return;
+    visto = true; obs.disconnect();
+    voarAte(0.24, 1600);
+    setTimeout(function () { if (!mexeu) dica.classList.add('ativa'); }, calmo ? 0 : 1700);
+  }, { threshold: 0.5 }).observe(palco);
+
+  desenhar();
 })();
 </script>
 </body>
