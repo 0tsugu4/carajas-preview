@@ -40,6 +40,8 @@
 
 <style>
 /* Medidas tiradas da referência (referencia/*.png, 1024px de largura). Destaque em vermelho da marca no lugar do verde-limão. */
+/* Fonte reserva com as medidas da Montserrat: o texto não pula quando a fonte chega (CLS). */
+@font-face { font-family: "Montserrat Reserva"; src: local("Arial"); ascent-override: 84.95%; descent-override: 22.03%; line-gap-override: 0%; size-adjust: 113.39%; }
 :root {
   --marca: #C8151C;
   --marca-escura: #A51117;
@@ -58,7 +60,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 70px; }
 body {
   margin: 0;
-  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Reserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1rem; line-height: 1.45; color: var(--texto); background: #fff;
 }
 img { max-width: 100%; height: auto; display: block; }
