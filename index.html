@@ -94,14 +94,20 @@
       25%  { opacity: .6; }
       100% { transform: translate3d(-38%, 10%, 0) scale(1.3); opacity: 0; }
     }
-    .voo { animation: voo 6s ease-in-out infinite; }
-    @keyframes voo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .nevoa, .voo { animation: none !important; }
+      .nevoa { animation: none !important; }
       .nevoa { opacity: .45; transform: none; }
     }
+
+    /* Vantagens: detalhe que abre ao passar o mouse (desktop) */
+    .vant-extra { grid-template-rows: 1fr; transition: grid-template-rows .35s ease; }
+    @media (min-width: 1024px) and (hover: hover) {
+      .vant-extra { grid-template-rows: 0fr; }
+      .group:hover .vant-extra, .group:focus-within .vant-extra, .group:focus .vant-extra { grid-template-rows: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .vant-extra { transition: none; } }
 
     /* Link ativo do menu */
     .menu-link[aria-current="true"] { color: #fff; }
@@ -156,15 +162,17 @@
     <symbol id="i-linhas" viewBox="0 0 24 24"><path d="M3 6c3 1.5 6-1.5 9 0s6 1.5 9 0"/><path d="M3 12c3 1.5 6-1.5 9 0s6 1.5 9 0"/><path d="M3 18c3 1.5 6-1.5 9 0s6 1.5 9 0"/></symbol>
     <symbol id="i-montanha" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-termometro" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   </svg>
 
   <!-- CABEÇALHO -->
   <header class="absolute inset-x-0 top-0 z-30 text-white">
-    <div class="mx-auto flex h-[70px] max-w-site items-center justify-between gap-6 px-5 md:px-[46px]">
+    <div class="mx-auto flex h-[70px] max-w-site items-center justify-between gap-6 px-5 md:h-[88px] md:px-[46px]">
       <a href="#inicio" class="shrink-0" aria-label="Aero Agrícola Carajás, voltar ao início">
-        <img src="imagens/logo/logo-carajas-branco.svg" alt="Aero Agrícola Carajás" width="118" height="52" class="h-[46px] w-auto md:h-[52px]">
+        <img src="imagens/logo/logo-carajas-branco.svg" alt="Aero Agrícola Carajás" width="118" height="52" class="h-[46px] w-auto md:h-[68px]">
       </a>
 
       <nav id="menu" aria-label="Principal"
@@ -195,7 +203,7 @@
     <section id="inicio" class="relative isolate overflow-hidden bg-mata text-white">
       <!-- Foto do avião + névoa animada -->
       <div class="absolute inset-x-0 top-0 -z-10 md:inset-x-auto md:right-[-9%] md:h-full">
-        <div class="hero-foto por-do-sol relative w-full md:h-full md:w-auto voo">
+        <div class="hero-foto por-do-sol relative w-full md:h-full md:w-auto">
           <img src="imagens/fotos/aviao-moderno-pulverizando-1600.webp"
                srcset="imagens/fotos/aviao-moderno-pulverizando-960.webp 960w, imagens/fotos/aviao-moderno-pulverizando-1600.webp 1600w"
                sizes="(min-width: 768px) 75vw, 100vw"
@@ -213,7 +221,7 @@
       <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-black/45 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-48 bg-gradient-to-t from-mata/80 to-transparent md:block"></div>
 
-      <div class="mx-auto max-w-site px-5 pb-[110px] pt-[66vw] md:px-[46px] md:pb-[78px] md:pt-[98px]">
+      <div class="mx-auto max-w-site px-5 pb-[110px] pt-[66vw] md:px-[46px] md:pb-[72px] md:pt-[112px]">
         <p class="mb-[10px] text-[12px] font-semibold uppercase tracking-[.18em] text-white">Tecnologia e precisão no campo</p>
         <h1 class="max-w-[400px] text-[36px] font-extrabold leading-[1.08] tracking-[-.01em] md:text-[40.5px] md:leading-[43px]">
           Aplicação Aérea<br>
@@ -378,38 +386,88 @@
           <p class="max-w-[520px] text-[14.5px] font-medium leading-[22px] text-white/85">O avião agrícola resolve o que a máquina de solo não consegue: entra em qualquer condição de terreno, não toca na lavoura e cobre grandes áreas dentro da janela ideal de aplicação.</p>
         </div>
 
-        <ul class="mt-[38px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+        <p class="mt-[30px] hidden text-[12.5px] font-semibold text-white/60 lg:block">Passe o mouse sobre cada vantagem para ver o ganho na prática.</p>
+        <ul class="mt-[14px] grid items-start gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-folha"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Sem amassamento</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">O avião não passa por cima da cultura: nada de perdas pelo rodado do pulverizador.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">até 3 sc/ha</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">de soja que deixam de ser perdidas pelo amassamento do pulverizador terrestre*.</p>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-camadas"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Solo sem compactação</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">Sem máquinas pesadas entrando na área, o solo da lavoura fica preservado.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">Zero rodado</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">nenhum pneu passando entre as linhas: a estrutura do solo e as raízes ficam intactas.</p>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chuva"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Aplica com solo molhado</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">Depois da chuva, quando o trator não entra, o avião aplica normalmente.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">Sem espera</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">a aplicação sai na hora certa, sem esperar o solo secar para a máquina entrar.</p>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-relogio"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Rapidez na janela certa</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">Grandes áreas cobertas em pouco tempo, no momento ideal contra a praga ou a doença.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">~90 ha/h</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">contra cerca de 25 ha/h de um pulverizador terrestre*.</p>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-linhas"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Cobertura uniforme</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">Faixas guiadas por GPS, sem falhas e sem sobreposição de produto.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">Faixa a faixa</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">o GPS guia o piloto em cada passada: nenhuma área fica sem produto ou recebe em dobro.</p>
+                </div>
+              </div>
+            </div>
           </li>
-          <li class="rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] transition hover:border-lima/40 hover:bg-white/[.07]">
+          <li tabindex="0" class="group rounded-[18px] border border-white/10 bg-white/[.04] p-[22px] outline-none transition duration-300 hover:-translate-y-1 hover:border-lima/50 hover:bg-white/[.08] focus-visible:border-lima focus-visible:ring-2 focus-visible:ring-lima/60">
             <svg class="h-[32px] w-[32px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-montanha"/></svg>
             <h3 class="mt-[14px] text-[16px] font-bold">Acesso a qualquer área</h3>
             <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">Relevo irregular, áreas alagadas ou de difícil acesso não são obstáculo.</p>
+            <div class="vant-extra grid">
+              <div class="overflow-hidden">
+                <div class="mt-[14px] border-t border-white/10 pt-[14px]">
+                  <p class="text-[26px] font-extrabold leading-none text-lima-titulo">Qualquer terreno</p>
+                  <p class="mt-[6px] text-[12.5px] font-medium leading-[18px] text-white/75">várzea, relevo e áreas alagadas, sem abrir carreador dentro da lavoura.</p>
+                </div>
+              </div>
+            </div>
           </li>
         </ul>
+        <p class="mt-[16px] text-[11.5px] font-medium leading-[17px] text-white/50">* Estimativas citadas em estudos do setor de aviação agrícola. Os valores variam com a cultura, a lavoura e as condições de cada aplicação.</p>
 
         <div class="mt-[34px] flex flex-col items-start justify-between gap-5 rounded-[22px] bg-lima px-[26px] py-[22px] text-mata-900 md:flex-row md:items-center">
           <div>
@@ -426,45 +484,116 @@
 
     <!-- TECNOLOGIA -->
     <section id="tecnologia" class="scroll-mt-6 bg-cinza-claro">
-      <div class="mx-auto grid max-w-site items-center gap-10 px-5 py-[58px] md:grid-cols-2 md:gap-[48px] md:px-[46px]">
-        <div>
-          <p class="text-[12px] font-bold uppercase tracking-[.2em] text-folha-texto">Tecnologia</p>
-          <h2 class="mt-[6px] text-[30px] font-extrabold leading-[1.12] text-tinta md:text-[34px]">Precisão em cada<br>faixa aplicada</h2>
-          <p class="mt-[12px] max-w-[460px] text-[14.5px] font-medium leading-[22px] text-cinza-texto">Cada voo é planejado, guiado e registrado. Assim o produto vai para onde precisa, na dose certa.</p>
-
-          <ul class="mt-[26px] space-y-[18px]">
-            <li class="flex gap-[16px]">
-              <span class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] bg-mata text-lima"><svg class="h-[24px] w-[24px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mira"/></svg></span>
-              <div><h3 class="text-[15.5px] font-bold">GPS na aplicação</h3><p class="mt-[2px] text-[13.5px] font-medium leading-[20px] text-cinza-texto">Navegação por satélite faixa a faixa, sem falhas nem sobreposição.</p></div>
-            </li>
-            <li class="flex gap-[16px]">
-              <span class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] bg-mata text-lima"><svg class="h-[24px] w-[24px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-relatorio"/></svg></span>
-              <div><h3 class="text-[15.5px] font-bold">Relatório de cada voo</h3><p class="mt-[2px] text-[13.5px] font-medium leading-[20px] text-cinza-texto">Registro de cada aplicação feita, para você acompanhar o serviço.</p></div>
-            </li>
-            <li class="flex gap-[16px]">
-              <span class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] bg-mata text-lima"><svg class="h-[24px] w-[24px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-vento"/></svg></span>
-              <div><h3 class="text-[15.5px] font-bold">Controle de deriva</h3><p class="mt-[2px] text-[13.5px] font-medium leading-[20px] text-cinza-texto">Aplicação ajustada ao vento e às condições do dia, para o produto não sair da área.</p></div>
-            </li>
-            <li class="flex gap-[16px]">
-              <span class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-[12px] bg-mata text-lima"><svg class="h-[24px] w-[24px] -scale-x-100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-aviao"/></svg></span>
-              <div><h3 class="text-[15.5px] font-bold">Frota própria Ipanema</h3><p class="mt-[2px] text-[13.5px] font-medium leading-[20px] text-cinza-texto">Dois aviões Ipanema, projetados no Brasil para a aviação agrícola.</p></div>
-            </li>
-          </ul>
+      <div class="mx-auto max-w-site px-5 py-[58px] md:px-[46px]">
+        <div class="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end">
+          <div>
+            <p class="text-[12px] font-bold uppercase tracking-[.2em] text-folha-texto">Tecnologia</p>
+            <h2 class="mt-[6px] text-[30px] font-extrabold leading-[1.12] text-tinta md:text-[34px]">Tecnologia em cada<br>etapa do voo</h2>
+          </div>
+          <p class="max-w-[520px] text-[14.5px] font-medium leading-[22px] text-cinza-texto">Do planejamento ao relatório final, cada aplicação passa por três etapas. É isso que garante o produto no lugar certo, na dose certa e sem sair da área.</p>
         </div>
 
-        <div class="relative">
-          <div class="overflow-hidden rounded-[28px] shadow-[0_24px_50px_rgba(4,31,21,.22)]">
-            <img src="imagens/fotos/lavoura-horizonte-1100.webp"
-                 srcset="imagens/fotos/lavoura-horizonte-700.webp 700w, imagens/fotos/lavoura-horizonte-1100.webp 1100w"
-                 sizes="(min-width: 768px) 520px, 100vw"
-                 alt="Lavouras vistas do alto ao pôr do sol"
-                 width="1100" height="803" loading="lazy"
-                 class="h-[320px] w-full object-cover md:h-[420px]">
+        <div class="mt-[34px] grid gap-5 md:grid-cols-3">
+          <article class="rounded-[22px] border border-black/5 bg-white p-[24px] shadow-[0_10px_30px_rgba(4,31,21,.07)]">
+            <div class="flex items-center gap-[12px]">
+              <span class="grid h-[36px] w-[36px] place-items-center rounded-full bg-folha-medio text-[16px] font-bold text-white" aria-hidden="true">1</span>
+              <div><h3 class="text-[18px] font-extrabold leading-tight">Antes do voo</h3><p class="text-[12px] font-bold uppercase tracking-[.12em] text-folha-texto">Planejamento</p></div>
+            </div>
+            <ul class="mt-[20px] space-y-[16px]">
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mapa"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Mapeamento da área</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Os limites da lavoura são marcados por GPS e as faixas de aplicação são traçadas antes da decolagem.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Áreas de proteção</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Rios, casas e áreas de preservação ficam marcados no mapa para não receber produto.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gotas"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Calibração</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Bicos e vazão ajustados para o produto e a dose de cada aplicação.</p></div>
+              </li>
+            </ul>
+          </article>
+          <article class="rounded-[22px] border border-black/5 bg-white p-[24px] shadow-[0_10px_30px_rgba(4,31,21,.07)]">
+            <div class="flex items-center gap-[12px]">
+              <span class="grid h-[36px] w-[36px] place-items-center rounded-full bg-folha-medio text-[16px] font-bold text-white" aria-hidden="true">2</span>
+              <div><h3 class="text-[18px] font-extrabold leading-tight">Durante o voo</h3><p class="text-[12px] font-bold uppercase tracking-[.12em] text-folha-texto">Precisão</p></div>
+            </div>
+            <ul class="mt-[20px] space-y-[16px]">
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mira"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Navegação por GPS</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">O piloto segue cada faixa guiado por satélite: sem falha e sem sobreposição.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-vento"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Controle de deriva</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Tamanho de gota e altura de voo ajustados para o produto cair na lavoura e não ser levado pelo vento.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-termometro"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Leitura do tempo</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Vento, temperatura e umidade conferidos antes e durante a aplicação.</p></div>
+              </li>
+            </ul>
+          </article>
+          <article class="rounded-[22px] border border-black/5 bg-white p-[24px] shadow-[0_10px_30px_rgba(4,31,21,.07)]">
+            <div class="flex items-center gap-[12px]">
+              <span class="grid h-[36px] w-[36px] place-items-center rounded-full bg-folha-medio text-[16px] font-bold text-white" aria-hidden="true">3</span>
+              <div><h3 class="text-[18px] font-extrabold leading-tight">Depois do voo</h3><p class="text-[12px] font-bold uppercase tracking-[.12em] text-folha-texto">Registro</p></div>
+            </div>
+            <ul class="mt-[20px] space-y-[16px]">
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-relatorio"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Relatório do voo</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Cada aplicação fica registrada: área, data, horário, produto e volume aplicado.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-linhas"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Trajeto gravado</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">O GPS grava o trajeto e mostra cada faixa aplicada na lavoura.</p></div>
+              </li>
+              <li class="flex gap-[14px]">
+                <span class="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-mata text-lima"><svg class="h-[21px] w-[21px]" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-selo"/></svg></span>
+                <div><h4 class="text-[14.5px] font-bold leading-[19px]">Pilotos experientes</h4><p class="mt-[3px] text-[13px] font-medium leading-[19px] text-cinza-texto">Operação feita por pilotos agrícolas com experiência na região.</p></div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mt-[24px] grid gap-5 md:grid-cols-[1.15fr_1fr]">
+          <div class="relative pb-8 md:pb-0">
+            <div class="overflow-hidden rounded-[22px] shadow-[0_18px_40px_rgba(4,31,21,.18)]">
+              <img src="imagens/fotos/lavoura-horizonte-1100.webp"
+                   srcset="imagens/fotos/lavoura-horizonte-700.webp 700w, imagens/fotos/lavoura-horizonte-1100.webp 1100w"
+                   sizes="(min-width: 768px) 560px, 100vw"
+                   alt="Lavouras vistas do alto ao pôr do sol"
+                   width="1100" height="803" loading="lazy"
+                   class="h-[300px] w-full object-cover md:h-[310px]">
+            </div>
+            <div class="absolute inset-x-4 bottom-0 grid grid-cols-3 divide-x divide-white/15 rounded-[16px] bg-mata/95 px-2 py-[14px] text-center text-white shadow-[0_14px_30px_rgba(4,31,21,.3)] backdrop-blur md:bottom-4">
+              <div><p class="text-[22px] font-extrabold text-lima-titulo">+5</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">anos de<br>operação</p></div>
+              <div><p class="text-[22px] font-extrabold text-lima-titulo">+100 mil</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">hectares<br>aplicados</p></div>
+              <div><p class="text-[22px] font-extrabold text-lima-titulo">GO</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">e Nordeste<br>na entressafra</p></div>
+            </div>
           </div>
-          <div class="absolute -bottom-6 left-4 right-4 grid grid-cols-3 divide-x divide-white/15 rounded-[18px] bg-mata px-2 py-[16px] text-center text-white shadow-[0_14px_30px_rgba(4,31,21,.3)] md:-left-8 md:right-10">
-            <div><p class="text-[24px] font-extrabold text-lima-titulo">+5</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">anos de<br>operação</p></div>
-            <div><p class="text-[24px] font-extrabold text-lima-titulo">2</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">aviões<br>Ipanema</p></div>
-            <div><p class="text-[24px] font-extrabold text-lima-titulo">GO</p><p class="text-[11.5px] font-semibold leading-tight text-white/80">e Nordeste<br>na entressafra</p></div>
+
+          <div class="flex flex-col rounded-[22px] bg-mata p-[26px] text-white">
+            <h3 class="text-[18px] font-extrabold">Quando o avião decola</h3>
+            <p class="mt-[6px] text-[13.5px] font-medium leading-[20px] text-white/80">A aplicação só acontece com o tempo dentro das condições de referência para evitar deriva e perda de produto:</p>
+            <ul class="mt-[18px] grid flex-1 grid-cols-3 gap-3">
+              <li class="flex flex-col items-center justify-center rounded-[14px] border border-white/10 bg-white/[.05] px-2 py-[16px] text-center">
+                <svg class="h-[26px] w-[26px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-vento"/></svg>
+                <p class="mt-[8px] text-[17px] font-extrabold leading-tight">3 a 10<span class="text-[12px]"> km/h</span></p>
+                <p class="text-[11.5px] font-semibold text-white/70">de vento</p>
+              </li>
+              <li class="flex flex-col items-center justify-center rounded-[14px] border border-white/10 bg-white/[.05] px-2 py-[16px] text-center">
+                <svg class="h-[26px] w-[26px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-termometro"/></svg>
+                <p class="mt-[8px] text-[17px] font-extrabold leading-tight">até 30<span class="text-[12px]"> °C</span></p>
+                <p class="text-[11.5px] font-semibold text-white/70">de temperatura</p>
+              </li>
+              <li class="flex flex-col items-center justify-center rounded-[14px] border border-white/10 bg-white/[.05] px-2 py-[16px] text-center">
+                <svg class="h-[26px] w-[26px] text-lima" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gota"/></svg>
+                <p class="mt-[8px] text-[17px] font-extrabold leading-tight">acima de 55<span class="text-[12px]">%</span></p>
+                <p class="text-[11.5px] font-semibold text-white/70">de umidade</p>
+              </li>
+            </ul>
+            <p class="mt-[14px] text-[11.5px] font-medium leading-[17px] text-white/50">Referências técnicas gerais para aplicação de defensivos; cada produto e cada voo têm a sua avaliação.</p>
           </div>
         </div>
       </div>
@@ -497,7 +626,7 @@
               </span>
               <h3 class="text-[14px] font-bold leading-[17px]">+5 anos de<br>experiência</h3>
             </div>
-            <p class="mt-[12px] text-[14px] font-medium leading-[19px] text-white/90 md:pl-[10px]">Frota própria com 2 aviões Ipanema.</p>
+            <p class="mt-[12px] text-[14px] font-medium leading-[19px] text-white/90 md:pl-[10px]">Mais de 100 mil hectares aplicados.</p>
           </li>
           <li class="md:border-l md:border-white/25 md:px-[30px]">
             <div class="flex items-center gap-[16px]">
